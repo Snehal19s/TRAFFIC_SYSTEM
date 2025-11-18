@@ -1,0 +1,11 @@
+ultralytics
+opencv-python
+numpy
+torch
+deep-sort-realtime
+cvzone
+matplotlib
+filterpy
+scikit-image
+Pillow
+tqdm

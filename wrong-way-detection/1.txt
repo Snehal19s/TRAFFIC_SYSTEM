@@ -1,0 +1,93 @@
+# 1. Navigate to your project folder
+cd path/to/wrong-way-detector
+
+# 2. Create and activate a virtual environment
+python -m venv venv
+source venv/bin/activate  # Or venv\Scripts\activate on Windows
+
+# 3. Install GPU-enabled PyTorch (GET YOUR COMMAND FROM PYTORCH.ORG)
+#    This is just an example for CUDA 12.1:
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+
+# 4. Install other packages
+pip install ultralytics opencv-python deep-sort-realtime
+
+# 5. Verify GPU is working with PyTorch
+python -c "import torch; print(f'CUDA available: {torch.cuda.is_available()}')"
+
+# 6. Run the wrong-way detector on your video
+python main.py --video traffic_video.mp4 --output output/gpu_processed_video.mp4
+PS E:\wrong-way-detection> python main.py --video "E:\wrong-way-detection\data\road_traffic.mp4"
+
+step-by-step guide with all the necessary commands to get your project running on your NVIDIA GPU.
+Step 1: System Prerequisites (NVIDIA Driver)
+Before touching Python, you must have the correct NVIDIA driver installed on your system. This is the most crucial step.
+Check for NVIDIA Driver and CUDA Version:
+Open your terminal (or Command Prompt/PowerShell on Windows) and run this command:
+code
+Bash
+nvidia-smi
+If this command works, you will see a table with your GPU details. Look at the top-right corner for the CUDA Version. This is the maximum CUDA version your driver supports. Note this version down (e.g., 11.8, 12.1, etc.).
+Install/Update Driver (if needed):
+If the nvidia-smi command fails or if your driver is very old, go to the NVIDIA Driver Downloads page and install the latest driver for your specific GPU model.
+Step 2: Set Up Python Environment with GPU Support
+We will now install the GPU-enabled version of PyTorch, which is the key to making everything work. We'll do this in a virtual environment.
+Create and Activate Virtual Environment:
+Navigate to your wrong-way-detector project folder and run:
+code
+Bash
+# Create the virtual environment
+python -m venv venv
+
+# Activate it
+# On Linux or macOS:
+source venv/bin/activate
+# On Windows (Command Prompt/PowerShell):
+venv\Scripts\activate
+You will see (venv) at the beginning of your terminal prompt.
+Install PyTorch with CUDA Support:
+This is the most important command. Go to the Official PyTorch Website and use their tool to generate the correct installation command.
+Select the following options:
+PyTorch Build: Stable
+Your OS: Linux, Windows, or Mac
+Package: Pip
+Language: Python
+Compute Platform: Select the CUDA version that is less than or equal to the version you saw from nvidia-smi. For example, if nvidia-smi showed CUDA Version: 12.1, you can safely select CUDA 12.1. If it showed 11.8, select CUDA 11.8.
+The website will generate a command. It will look something like this (DO NOT copy this blindly, get the correct one from the website for your system!):
+code
+Bash
+# EXAMPLE for CUDA 12.1 on Linux/Windows
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+
+# EXAMPLE for CUDA 11.8 on Linux/Windows
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+Run the command generated for you by the PyTorch website. This will download and install the large, GPU-enabled libraries.
+Install Other Dependencies:
+Now install the rest of the required packages.
+code
+Bash
+pip install ultralytics opencv-python deep-sort-realtime
+Step 3: Verify GPU is Recognized by PyTorch
+Before running the main script, let's do a quick check to confirm PyTorch can see your GPU.
+Run this one-line command in your terminal:
+code
+Bash
+python -c "import torch; print(f'CUDA available: {torch.cuda.is_available()}'); print(f'GPU Name: {torch.cuda.get_device_name(0) if torch.cuda.is_available() else \"N/A\"}')"
+You should see output like this:
+code
+Code
+CUDA available: True
+GPU Name: NVIDIA GeForce RTX 3080
+If CUDA available is True, you are all set! If it's False, something went wrong during the PyTorch installation (Step 2.2). The most common reason is accidentally installing the CPU-only version.
+Step 4: Run the Detector
+The Python code you provided is already written to automatically use the GPU if it's available, thanks to this line in main.py:
+device = 'cuda' if torch.cuda.is_available() else 'cpu'
+Now, you can run the exact same command as before. The script will automatically detect and use your powerful GPU.
+Make sure you have a video file, for example, traffic_video.mp4, in your project directory.
+Execute the main script:
+code
+Bash
+python main.py --video traffic_video.mp4
+When the script starts, you should see this message in your console, confirming it's using the GPU:
+Using device: cuda
+You will notice that the processing is significantly faster than it would be on a CPU.
